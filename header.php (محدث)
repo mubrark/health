@@ -1,0 +1,107 @@
+<?php
+// التحقق من أن هذا الملف يتم استدعاؤه من داخل التطبيق
+if (!defined('IN_MY_HEALTH_APP')) {
+    exit('Direct access not permitted');
+}
+
+// تعيين المتغيرات الافتراضية إذا لم يتم تعيينها
+$page_title = $page_title ?? 'نظام صحتي';
+$active_page = $active_page ?? 'dashboard';
+$show_header = $show_header ?? true;
+$show_sidebar = $show_sidebar ?? false;
+$user_name = $_SESSION['user_name'] ?? 'المستخدم';
+$user_role = $_SESSION['user_role'] ?? 'مريض';
+$user_avatar = $_SESSION['user_avatar'] ?? 'default-avatar.png';
+
+// تحديد نوع الهيدر بناءً على الصفحة
+$header_type = $header_type ?? (isLoggedIn() ? 'dashboard' : 'public');
+
+// إذا كان المستخدم غير مسجل الدخول ولا يطلب رأس لوحة التحكم، استخدم الرأس العام
+if (!isLoggedIn() && $header_type !== 'dashboard') {
+?>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo htmlspecialchars($page_title); ?></title>
+    
+    <!-- الروابط الأساسية -->
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS إضافي حسب الصفحة -->
+    <?php if (isset($additional_css)): ?>
+        <?php foreach ($additional_css as $css): ?>
+            <link rel="stylesheet" href="<?php echo $css; ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="<?php echo BASE_URL; ?>/assets/images/favicon.ico">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="نظام متكامل لإدارة الصحة والمواعيد الطبية">
+    <meta name="keywords" content="صحة, مواعيد طبية, أطباء, تحاليل, أدوية">
+    <meta name="author" content="نظام صحتي">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="<?php echo htmlspecialchars($page_title); ?>">
+    <meta property="og:description" content="نظام متكامل لإدارة الصحة والمواعيد الطبية">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo BASE_URL . $_SERVER['REQUEST_URI']; ?>">
+    <meta property="og:image" content="<?php echo BASE_URL; ?>/assets/images/og-image.jpg">
+</head>
+<body class="public-page">
+    <!-- رأس الصفحة العام -->
+    <header class="public-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="<?php echo BASE_URL; ?>">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>نظام صحتي</span>
+                    </a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-list">
+                        <li><a href="<?php echo BASE_URL; ?>/index.php" class="<?php echo $active_page == 'home' ? 'active' : ''; ?>">الرئيسية</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/about.php">عن النظام</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/services.php">الخدمات</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/doctors.php">الأطباء</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/contact.php">اتصل بنا</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <?php if (isLoggedIn()): ?>
+                            <a href="<?php echo BASE_URL; ?>/dashboard.php" class="btn btn-primary">
+                                <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                            </a>
+                        <?php else: ?>
+                            <a href="<?php echo BASE_URL; ?>/index.php" class="btn btn-outline">
+                                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                            </a>
+                            <a href="#register" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> إنشاء حساب
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+<?php
+} elseif ($header_type === 'dashboard' && isLoggedIn()) {
+    // رأس لوحة التحكم موجود بالفعل في ملف dashboard.php
+    // لذا سنترك dashboard.php يستدعيه مباشرة
+    return;
+}
+?>

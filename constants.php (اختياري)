@@ -1,0 +1,145 @@
+<?php
+/**
+ * ملف الثوابت والمتغيرات العامة
+ */
+
+// أدوار المستخدمين
+define('ROLE_ADMIN', 'admin');
+define('ROLE_DOCTOR', 'doctor');
+define('ROLE_PATIENT', 'patient');
+define('ROLE_RECEPTIONIST', 'receptionist');
+define('ROLE_NURSE', 'nurse');
+
+// حالات المستخدمين
+define('USER_STATUS_ACTIVE', 'active');
+define('USER_STATUS_INACTIVE', 'inactive');
+define('USER_STATUS_SUSPENDED', 'suspended');
+define('USER_STATUS_PENDING', 'pending');
+
+// حالات المواعيد
+define('APPOINTMENT_STATUS_PENDING', 'pending');
+define('APPOINTMENT_STATUS_CONFIRMED', 'confirmed');
+define('APPOINTMENT_STATUS_COMPLETED', 'completed');
+define('APPOINTMENT_STATUS_CANCELLED', 'cancelled');
+define('APPOINTMENT_STATUS_NO_SHOW', 'no_show');
+define('APPOINTMENT_STATUS_RESCHEDULED', 'rescheduled');
+
+// أنواع المواعيد
+define('APPOINTMENT_TYPE_CONSULTATION', 'consultation');
+define('APPOINTMENT_TYPE_FOLLOWUP', 'followup');
+define('APPOINTMENT_TYPE_EMERGENCY', 'emergency');
+define('APPOINTMENT_TYPE_CHECKUP', 'checkup');
+
+// أنواع الاستشارات
+define('CONSULTATION_TYPE_IN_PERSON', 'in_person');
+define('CONSULTATION_TYPE_TELEMEDICINE', 'telemedicine');
+
+// حالات التحاليل
+define('LAB_STATUS_PENDING', 'pending');
+define('LAB_STATUS_IN_PROGRESS', 'in_progress');
+define('LAB_STATUS_COMPLETED', 'completed');
+define('LAB_STATUS_CANCELLED', 'cancelled');
+
+// حالات الوصفات
+define('PRESCRIPTION_STATUS_ACTIVE', 'active');
+define('PRESCRIPTION_STATUS_EXPIRED', 'expired');
+define('PRESCRIPTION_STATUS_COMPLETED', 'completed');
+define('PRESCRIPTION_STATUS_CANCELLED', 'cancelled');
+
+// أنواع الإشعارات
+define('NOTIFICATION_TYPE_APPOINTMENT', 'appointment');
+define('NOTIFICATION_TYPE_PRESCRIPTION', 'prescription');
+define('NOTIFICATION_TYPE_LAB_RESULT', 'lab_result');
+define('NOTIFICATION_TYPE_SYSTEM', 'system');
+define('NOTIFICATION_TYPE_SECURITY', 'security');
+
+// حدود النظام
+define('MAX_UPLOAD_SIZE', 10 * 1024 * 1024); // 10MB
+define('MAX_LOGIN_ATTEMPTS', 5);
+define('ACCOUNT_LOCK_DURATION', 1800); // 30 دقيقة بالثواني
+define('SESSION_MAX_LIFETIME', 24 * 60 * 60); // 24 ساعة
+
+// مسارات الملفات
+define('AVATARS_PATH', 'assets/images/avatars/');
+define('DOCUMENTS_PATH', 'uploads/documents/');
+define('LAB_RESULTS_PATH', 'uploads/lab_results/');
+define('PRESCRIPTIONS_PATH', 'uploads/prescriptions/');
+define('MEDICAL_REPORTS_PATH', 'uploads/medical_reports/');
+
+// روابط API الخارجية (إذا وجدت)
+define('SMS_API_URL', 'https://api.example.com/sms');
+define('EMAIL_API_URL', 'https://api.example.com/email');
+define('PAYMENT_GATEWAY_URL', 'https://payment.example.com');
+
+// رسائل النظام
+$system_messages = [
+    'welcome' => 'مرحباً بك في نظام صحتي. نتمنى لك صحة جيدة وعافية.',
+    'appointment_reminder' => 'تذكير: لديك موعد غداً مع الدكتور %s في الساعة %s.',
+    'prescription_ready' => 'وصفتك الطبية جاهزة الآن. يمكنك عرضها من خلال حسابك.',
+    'lab_result_ready' => 'نتائج تحليلك الطبية متاحة الآن. يمكنك الاطلاع عليها من خلال حسابك.',
+    'password_changed' => 'تم تغيير كلمة المرور بنجاح. إذا لم تقم بهذا الإجراء، يرجى التواصل مع الدعم الفني.',
+    'account_created' => 'تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول.',
+    'payment_success' => 'تمت عملية الدفع بنجاح. شكراً لاستخدامك نظام صحتي.',
+    'emergency_contact' => 'في حالة الطوارئ الطبية، يرجى الاتصال بالرقم 911 أو التوجه إلى أقرب مستشفى.'
+];
+
+// أنواع التخصصات الطبية
+$medical_specialties = [
+    'general' => 'طب عام',
+    'internal_medicine' => 'باطنية',
+    'cardiology' => 'قلب وأوعية دموية',
+    'neurology' => 'أعصاب',
+    'orthopedics' => 'عظام',
+    'pediatrics' => 'أطفال',
+    'dermatology' => 'جلدية',
+    'ophthalmology' => 'عيون',
+    'ent' => 'أنف وأذن وحنجرة',
+    'dentistry' => 'أسنان',
+    'psychiatry' => 'نفسية',
+    'surgery' => 'جراحة',
+    'urology' => 'مسالك بولية',
+    'gynecology' => 'نساء وتوليد',
+    'radiology' => 'أشعة',
+    'laboratory' => 'تحاليل طبية'
+];
+
+// أيام الأسبوع
+$week_days = [
+    1 => 'الأحد',
+    2 => 'الإثنين',
+    3 => 'الثلاثاء',
+    4 => 'الأربعاء',
+    5 => 'الخميس',
+    6 => 'الجمعة',
+    7 => 'السبت'
+];
+
+// أشهر السنة
+$months = [
+    1 => 'يناير',
+    2 => 'فبراير',
+    3 => 'مارس',
+    4 => 'أبريل',
+    5 => 'مايو',
+    6 => 'يونيو',
+    7 => 'يوليو',
+    8 => 'أغسطس',
+    9 => 'سبتمبر',
+    10 => 'أكتوبر',
+    11 => 'نوفمبر',
+    12 => 'ديسمبر'
+];
+
+// رموز الدول
+$country_codes = [
+    'SA' => '+966', // السعودية
+    'AE' => '+971', // الإمارات
+    'KW' => '+965', // الكويت
+    'QA' => '+974', // قطر
+    'BH' => '+973', // البحرين
+    'OM' => '+968', // عمان
+    'JO' => '+962', // الأردن
+    'LB' => '+961', // لبنان
+    'EG' => '+20'   // مصر
+];
+?>

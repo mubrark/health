@@ -1,0 +1,151 @@
+<?php
+// التحقق من أن هذا الملف يتم استدعاؤه من داخل التطبيق
+if (!defined('IN_MY_HEALTH_APP')) {
+    exit('Direct access not permitted');
+}
+
+// تحديد نوع الفوتر بناءً على الصفحة
+$footer_type = $footer_type ?? (isLoggedIn() ? 'dashboard' : 'public');
+
+// إذا كان المستخدم غير مسجل الدخول، استخدم الفوتر العام
+if (!isLoggedIn() && $footer_type !== 'dashboard') {
+?>
+    </main>
+
+    <!-- الفوتر العام -->
+    <footer class="public-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>نظام صحتي</h3>
+                    </div>
+                    <p class="footer-description">
+                        نظام متكامل لإدارة صحتك ومواعيدك الطبية بكل سهولة وأمان. 
+                        نوفر لك أفضل الخدمات الطبية عبر منصة واحدة.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="تويتر">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="فيسبوك">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="إنستغرام">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="لينكدإن">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="يوتيوب">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="<?php echo BASE_URL; ?>/index.php">الرئيسية</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/about.php">عن النظام</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/services.php">الخدمات</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/doctors.php">الأطباء</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/contact.php">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>الخدمات</h4>
+                    <ul class="footer-links">
+                        <li><a href="<?php echo BASE_URL; ?>/modules/appointments/">حجز المواعيد</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/modules/telemedicine/">الاستشارات عن بُعد</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/modules/prescriptions/">الوصفات الإلكترونية</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/modules/medical-records/">السجلات الطبية</a></li>
+                        <li><a href="<?php echo BASE_URL; ?>/modules/lab-results/">نتائج التحاليل</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الرياض، المملكة العربية السعودية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>800-123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@myhealth.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>الأحد - الخميس: 8 صباحاً - 5 مساءً</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="newsletter">
+                        <h5>اشترك في النشرة الإخبارية</h5>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="بريدك الإلكتروني" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2023 نظام صحتي. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="<?php echo BASE_URL; ?>/privacy.php">سياسة الخصوصية</a>
+                    <a href="<?php echo BASE_URL; ?>/terms.php">الشروط والأحكام</a>
+                    <a href="<?php echo BASE_URL; ?>/sitemap.php">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الأزرار العائمة -->
+    <div class="floating-buttons">
+        <button class="floating-btn whatsapp" title="واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="floating-btn support" title="الدعم الفني">
+            <i class="fas fa-headset"></i>
+        </button>
+        <button class="floating-btn scroll-top" id="scrollTop" title="العودة للأعلى">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="<?php echo BASE_URL; ?>/assets/js/main.js"></script>
+    
+    <!-- JavaScript إضافي حسب الصفحة -->
+    <?php if (isset($additional_js)): ?>
+        <?php foreach ($additional_js as $js): ?>
+            <script src="<?php echo $js; ?>"></script>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    
+    <?php if (isset($inline_js)): ?>
+        <script>
+            <?php echo $inline_js; ?>
+        </script>
+    <?php endif; ?>
+    
+</body>
+</html>
+<?php
+} elseif ($footer_type === 'dashboard' && isLoggedIn()) {
+    // فوتر لوحة التحكم موجود بالفعل في ملف dashboard.php
+    return;
+}
+?>
